@@ -1,0 +1,235 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Anime Merch Inventory Management System</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght=500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Quicksand", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #e0f2fe 0%,
+          #bae6fd 50%,
+          #c7d2fe 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+
+      form {
+        background: rgba(255, 255, 255, 0.92);
+        padding: 30px;
+        width: 100%;
+        max-width: 500px;
+        border-radius: 20px;
+        box-shadow: 0 8px 24px rgba(14, 165, 233, 0.2);
+        border: 3px solid #7dd3fc;
+      }
+
+      h2 {
+        margin: 0 0 10px 0;
+        font-weight: 700;
+        color: #0284c7;
+        text-align: center;
+      }
+
+      label {
+        display: block;
+        margin-top: 15px;
+        font-weight: 700;
+        color: #0284c7;
+        font-size: 0.95rem;
+      }
+
+      fieldset label {
+        font-weight: 500;
+        color: #334155;
+        margin-top: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px 12px;
+        margin-top: 6px;
+        border-radius: 12px;
+        border: 2px solid #e0f2fe;
+        background-color: #fff;
+        font-family: "Quicksand", sans-serif;
+        color: #1e293b;
+        font-size: 0.9rem;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+      }
+
+      input[type="text"]:focus,
+      input[type="number"]:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #38bdf8;
+        box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+      }
+
+      fieldset {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 12px;
+        border: 2px dashed #7dd3fc;
+        background: rgba(240, 249, 255, 0.6);
+      }
+
+      legend {
+        font-weight: 700;
+        color: #0284c7;
+        padding: 0 10px;
+      }
+
+      input[type="radio"] {
+        accent-color: #0284c7;
+        transform: scale(1.1);
+      }
+
+      button {
+        width: 100%;
+        margin-top: 25px;
+        padding: 12px;
+        background: linear-gradient(45deg, #38bdf8, #0284c7);
+        color: white;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        transition: all 0.2s ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(2, 132, 199, 0.5);
+        background: linear-gradient(45deg, #7dd3fc, #0369a1);
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+    </style>
+  </head>
+  <body>
+    <form id="inventoryForm">
+      <h2>Anime Inventory System</h2>
+
+      <label for="merchName">Item Name</label>
+      <input
+        type="text"
+        name="merchName"
+        id="merchName"
+        placeholder="e.g., Hatsune Miku Nendoroid..."
+        required
+      />
+
+      <label for="animeSeries">Anime Series</label>
+      <input
+        type="text"
+        name="animeSeries"
+        id="animeSeries"
+        placeholder="e.g., Naruto, One Piece..."
+        required
+      />
+
+      <label for="itemCategory">Item Category</label>
+      <select name="itemCategory" id="itemCategory">
+        <option value="Figures & Statues">Figures & Statues</option>
+        <option value="Clothing & Apparel">Clothing & Apparel</option>
+        <option value="Keychains & Pins">Keychains & Pins</option>
+        <option value="Manga & Books">Manga & Books</option>
+        <option value="Other Collectibles">Other Collectibles</option>
+      </select>
+
+      <label for="transactionType">Transaction Type</label>
+      <select name="transactionType" id="transactionType" required>
+        <option value="STOCK IN">Stock In (+) Restock / Arrival</option>
+        <option value="STOCK OUT">Stock Out (-) Sale / Dispatch</option>
+      </select>
+
+      <label for="stockCount">Quantity Units</label>
+      <input
+        type="number"
+        name="stockCount"
+        id="stockCount"
+        placeholder="0"
+        min="1"
+        required
+      />
+
+      <fieldset>
+        <legend>Target Age Demographic</legend>
+        <label
+          ><input type="radio" name="targetAge" value="Under 18" checked /> Kids
+          / Under 18</label
+        >
+        <label
+          ><input type="radio" name="targetAge" value="18-30" /> Shonen & Shojo
+          / 18-30</label
+        >
+        <label
+          ><input type="radio" name="targetAge" value="31-50" /> Seinen /
+          31-50</label
+        >
+        <label
+          ><input type="radio" name="targetAge" value="51+" /> Vintage
+          Collectors / 51+</label
+        >
+      </fieldset>
+
+      <label for="notes">Transaction Notes</label>
+      <textarea
+        name="notes"
+        id="notes"
+        rows="3"
+        placeholder="Add supplier tracing data, customer order numbers, or remarks..."
+      ></textarea>
+
+      <button type="submit">Post Transaction Record</button>
+    </form>
+
+    <script>
+      const scriptURL =
+        "https://script.google.com/macros/s/AKfycbzjoN23wpn2fUWtpJHJVbdy7Xz6aUuAKRcSU9r1QHWxB-BeV4LqL3kEJ-7jtRquqvdeew/exec";
+      const form = document.getElementById("inventoryForm");
+
+      // Anonymous arrow execution function handles submission safely
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        fetch(scriptURL, {
+          method: "POST",
+          mode: "no-cors",
+          body: new FormData(form),
+        })
+          .then(() => {
+            alert("Success!");
+            form.reset();
+          })
+          .catch((error) => alert("Network Sync Error: " + error.message));
+      });
+    </script>
+  </body>
+</html>
